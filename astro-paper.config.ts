@@ -2,13 +2,13 @@ import { defineAstroPaperConfig } from "./src/types/config";
 
 export default defineAstroPaperConfig({
   site: {
-    url: "https://astro-paper.pages.dev/",
+    url: process.env.SITE_URL || "http://localhost:4321/",
     title: "Nathan Ngo",
     description:
       "Nathan Ngo's personal website. Computer science student at UC Santa Barbara sharing software projects and personal writing.",
     author: "Nathan Ngo",
     profile: "https://www.linkedin.com/in/nathan-t-ngo/",
-    ogImage: "default-og.jpg",
+    ogImage: "og.png",
     lang: "en",
     timezone: "America/Los_Angeles",
     dir: "ltr",
@@ -23,15 +23,11 @@ export default defineAstroPaperConfig({
     dynamicOgImage: true,
     showArchives: true,
     showBackButton: true,
-    editPost: {
-      enabled: true,
-      url: "https://github.com/satnaing/astro-paper/edit/main/",
-    },
+    editPost: { enabled: false },
     search: "pagefind",
   },
   socials: [
     { name: "github",   url: "https://github.com/ngostream" },
-    { name: "x",        url: "https://x.com/username" },
     { name: "linkedin", url: "https://www.linkedin.com/in/nathan-t-ngo/" },
     { name: "mail",     url: "mailto:nathanngo011@gmail.com" },
   ],

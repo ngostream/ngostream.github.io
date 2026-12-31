@@ -46,8 +46,8 @@ export default {
     tagsTitle: "Tags",
     tagsDesc: "All the tags used in posts.",
 
-    postsTitle: "Posts",
-    postsDesc: "All the articles I've posted.",
+    postsTitle: "Blog",
+    postsDesc: "Personal essays and technical notes by Nathan Ngo.",
 
     archivesTitle: "Archives",
     archivesDesc: "All the articles I've archived.",

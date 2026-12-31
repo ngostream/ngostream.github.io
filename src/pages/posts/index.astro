@@ -1,0 +1,71 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Card from "@/components/Card.astro";
+import Footer from "@/components/Footer.astro";
+import { getSortedPosts } from "@/utils/getSortedPosts";
+import { useTranslations } from "@/i18n";
+import config from "@/config";
+
+const posts = getSortedPosts(await getCollection("posts"));
+const t = useTranslations(Astro.currentLocale ?? config.site.lang);
+const sections = [
+  {
+    id: "personal",
+    title: "Personal",
+    description: "Stories from college and life outside of code.",
+  },
+  {
+    id: "technical",
+    title: "Technical",
+    description: "Notes on what I'm building and what I learn along the way.",
+  },
+] as const;
+---
+
+<Layout
+  title={`${t.pages.postsTitle} | ${config.site.title}`}
+  description={t.pages.postsDesc}
+>
+  <Header />
+  <Breadcrumb />
+  <Main pageTitle={t.pages.postsTitle}>
+    {
+      posts.length === 0 && (
+        <p class="mb-8">I'm working on my first post. Check back soon!</p>
+      )
+    }
+    {
+      sections.map(({ id, title, description }) => {
+        const entries = posts.filter(post => post.data.category === id);
+        return (
+          <section
+            id={id}
+            aria-labelledby={`${id}-heading`}
+            class="border-border border-t py-6"
+          >
+            <h2 id={`${id}-heading`} class="text-xl font-semibold">
+              {title}
+            </h2>
+            <p class="mt-2">{description}</p>
+            {entries.length > 0 ? (
+              <ul>
+                {entries.map(post => (
+                  <Card variant="h3" {...post} />
+                ))}
+              </ul>
+            ) : (
+              posts.length > 0 && (
+                <p class="mt-4 text-sm italic">No posts yet.</p>
+              )
+            )}
+          </section>
+        );
+      })
+    }
+  </Main>
+  <Footer />
+</Layout>

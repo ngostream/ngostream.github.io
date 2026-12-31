@@ -126,7 +126,10 @@ export const GET: APIRoute = async context => {
                           type: "span",
                           props: {
                             style: { overflow: "hidden", fontWeight: "bold" },
-                            children: new URL(config.site.url).hostname,
+                            children:
+                              new URL(config.site.url).hostname === "localhost"
+                                ? "UC Santa Barbara"
+                                : new URL(config.site.url).hostname,
                           },
                         },
                       },
