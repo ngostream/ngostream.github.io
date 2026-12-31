@@ -1,9 +1,21 @@
 ---
 title: "About"
-description: "Nathan Ngo on studying computer science, leading Caliber's practice platform team, and teaching at UC Santa Barbara."
+description: "Nathan Ngo on making games and clothes on Roblox, changing majors at UC Santa Barbara, and finding time to write."
 ---
 
-I'm Nathan Ngo, a computer science student at UC Santa Barbara. I expect to graduate with my bachelor's degree in spring 2027.
+I'm Nathan Ngo. I was born in Oxnard, moved to Camarillo, and now study computer science at UC Santa Barbara. I expect to graduate in spring 2027.
+
+I got into computer science as a kid making games and clothes on Roblox. At one point I was writing scripts, building 3D models, and designing clothes, all on the same platform.
+
+I still have a thing for clothes. I'm into LA fashion, vintage, and Americana, especially denim. Outside of class, I play soccer and pickleball, go to the gym, and climb.
+
+I recently finished _The Sympathizer_ and I'm reading _It Can't Happen Here_ now. I'd also like to learn Vietnamese and Japanese.
+
+## Why I write
+
+I wanted a place outside of work and school where I could write creatively and give myself time to figure out what I think. That's why I started [this blog](/posts/).
+
+The short version of how I ended up at UCSB is that, of the schools I got into, it was the only one I liked when I toured. How I got into CS once I was here is a longer story. I'm writing my first post about what it took to change majors.
 
 ## Caliber's practice platform
 
