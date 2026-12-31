@@ -3,13 +3,14 @@ import { defineAstroPaperConfig } from "./src/types/config";
 export default defineAstroPaperConfig({
   site: {
     url: "https://astro-paper.pages.dev/",
-    title: "AstroPaper",
-    description: "A minimal, responsive and SEO-friendly Astro blog theme.",
-    author: "Sat Naing",
-    profile: "https://satna.ing",
+    title: "Nathan Ngo",
+    description:
+      "Nathan Ngo's personal website. Computer science student at UC Santa Barbara sharing software projects and personal writing.",
+    author: "Nathan Ngo",
+    profile: "https://www.linkedin.com/in/nathan-t-ngo/",
     ogImage: "default-og.jpg",
     lang: "en",
-    timezone: "Asia/Bangkok",
+    timezone: "America/Los_Angeles",
     dir: "ltr",
   },
   posts: {

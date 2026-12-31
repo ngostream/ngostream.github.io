@@ -1,37 +1,32 @@
 ---
 title: "About"
-description: "A bit about me and this blog."
+description: "Nathan Ngo on studying computer science, leading Caliber's practice platform team, and teaching at UC Santa Barbara."
 ---
 
-AstroPaper is a minimal, accessible and SEO-friendly blog theme built with [Astro](https://astro.build/) and [Tailwind CSS](https://tailwindcss.com/).
+I'm Nathan Ngo, a computer science student at UC Santa Barbara. I expect to graduate with my bachelor's degree in spring 2027.
 
-![Astro Paper](@/assets/images/astropaper-og.jpg)
+## Caliber's practice platform
 
-AstroPaper provides a solid foundation for blogs, or even portfolios\_ with full markdown support, built-in dark mode, and a clean layout that works out-of-the-box.
+At UCSB, I lead the team building the practice platform within Caliber. We're designing short, Duolingo-style practice sessions around what students are learning in class. Instructors can assign practice and track their students' progress.
 
-The blog posts in this theme also serve as guides, docs or example articles\_ making AstroPaper a flexible starting point for your next content-driven site.
+One feature I worked on uses AI to create variations of practice questions so students can try the same concept in different ways.
 
-## Features
+## Teaching
 
-AstroPaper comes with a set of useful features that make content publishing easy and effective:
+As a learning assistant, I've helped more than 250 students learn Python and data structures through labs, office hours, and code reviews. I also write lab assignments and build automated feedback into Gradescope so students can see where their code could be more efficient or easier to follow.
 
-- SEO-friendly
-- Fast performance
-- Light & dark mode
-- Highly customizable
-- Organizable blog posts
-- Responsive & accessible
-- Static search with [PageFind](https://pagefind.app/)
-- Automatic social image generation
+In 2026, I received UCSB's CS Outstanding Undergraduate Mentor Award.
 
-and so much more.
+## Experience
 
-## Show your support
+### [Solar Turbines](https://www.solarturbines.com/)
 
-If you like [AstroPaper](https://github.com/satnaing/astro-paper), consider giving it a star ⭐️.
+_Software Engineer Intern · June–September 2026 · San Diego, CA_
 
-Found a bug 🐛 or have an improvement ✨ in mind? Feel free to open an [issue](https://github.com/satnaing/astro-paper/issues), submit a [pull request](https://github.com/satnaing/astro-paper/pulls) or start a [discussion](https://github.com/satnaing/astro-paper/discussions).
+I built Solar Flare, a C# and React app that runs stress tests on turbine control interfaces. The team used it to test eight configurations for each quarterly release. I also rebuilt the tool that reads test logs so engineers could spot discrepancies in an Excel report, cutting investigation time by up to a week.
 
-If you find this theme helpful, you can also [sponsor me on GitHub](https://github.com/sponsors/satnaing) or [buy me a coffee](https://buymeacoffee.com/satnaing) to show your support — every penny counts.
+### [GBL Systems Corporation](https://www.gblsys.com/)
 
-Kyay zuu! 🙏🏼
+_Software Engineer Intern · June–September 2025 · Camarillo, CA_
+
+I automated landing simulations in MATLAB and Simulink for the 5GAT unmanned aircraft. By varying landing conditions and the timing of wind gusts, I found cases where the aircraft landed short of its target. I also built a Java visualization tool that helped me spot unrealistic altitude changes in simulated flight data.

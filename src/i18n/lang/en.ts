@@ -6,6 +6,8 @@ export default {
     posts: "Posts",
     tags: "Tags",
     about: "About",
+    resume: "Resume",
+    blog: "Blog",
     archives: "Archives",
     search: "Search",
   },

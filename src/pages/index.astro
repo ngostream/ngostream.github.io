@@ -22,6 +22,32 @@ const posts = await getCollection("posts");
 const sortedPosts = getSortedPosts(posts);
 const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
 const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
+const projects = [
+  {
+    name: "GauchoGrub",
+    repo: "gauchogrub",
+    description:
+      "Alvin Lee and I built GauchoGrub so UCSB students can compare menus across all four dining halls and review individual dishes. I built React components and Flask APIs, designed the PostgreSQL database, and automated daily menu updates with GitHub Actions.",
+    stack: "React · Flask · PostgreSQL · Azure · GitHub Actions",
+  },
+  {
+    name: "Peer",
+    repo: "peer",
+    hackathon: true,
+    description:
+      "Peer uses a webcam to flag potential distractions during a study session, like picking up your phone. You can set a baseline for your posture, watch your focus score change, and review flagged moments afterward.",
+    stack: "Python · FastAPI · OpenCV · MediaPipe",
+  },
+  {
+    name: "ScrapAgent",
+    repo: "scrapagent",
+    hackathon: true,
+    description:
+      "Give ScrapAgent a research question and it searches the web, groups related articles by topic, and summarizes each group. You can explore the clusters visually and follow links back to the original sources.",
+    stack: "Python · Streamlit · HDBSCAN · Plotly",
+  },
+];
+
 const homePath = getRelativeLocaleUrl(locale, "");
 ---
 
@@ -35,7 +61,7 @@ const homePath = getRelativeLocaleUrl(locale, "");
   >
     <section id="hero" class="border-border border-b pt-8 pb-6">
       <h1 class="my-4 inline-block text-4xl font-bold sm:my-8 sm:text-5xl">
-        Mingalaba
+        Hi, I'm Nathan.
       </h1>
       <a
         target="_blank"
@@ -53,20 +79,24 @@ const homePath = getRelativeLocaleUrl(locale, "");
       </a>
 
       <p>
-        AstroPaper is a minimal, responsive, accessible and SEO-friendly Astro
-        blog theme. This theme follows best practices and provides accessibility
-        out of the box. Light and dark mode are supported by default. Moreover,
-        additional color schemes can also be configured.
+        I'm a computer science student at UC Santa Barbara, graduating in spring
+        2027. I've interned as a software engineer at Solar Turbines and GBL
+        Systems.
       </p>
       <p class="mt-2">
-        Read the blog posts or check{" "}
+        At UCSB, I lead the team building Caliber's practice platform. I also
+        help students learn Python and data structures as a learning assistant.
+      </p>
+      <p class="mt-2">
+        This is where I share what I'm building and write about life along the
+        way. You can read my{" "}
         <LinkButton
           class="hover:text-accent underline decoration-dashed underline-offset-4"
-          href="https://github.com/satnaing/astro-paper#readme"
+          href={getRelativeLocaleUrl(locale, "posts")}
         >
-          README
+          blog
         </LinkButton>{" "}
-        for more info.
+        or find me below.
       </p>
       {
         socials.length > 0 && (
@@ -77,6 +107,43 @@ const homePath = getRelativeLocaleUrl(locale, "");
             <Socials />
           </div>
         )
+      }
+    </section>
+
+    <section
+      id="selected-projects"
+      aria-labelledby="selected-projects-heading"
+      class="border-border border-b pt-12 pb-6"
+    >
+      <h2
+        id="selected-projects-heading"
+        class="text-2xl font-semibold tracking-wide"
+      >
+        Selected projects
+      </h2>
+      {
+        projects.map(({ repo, name, description, stack, hackathon }) => (
+          <article class="my-6" aria-labelledby={`${repo}-heading`}>
+            <h3
+              id={`${repo}-heading`}
+              class="flex flex-wrap items-center gap-2 text-lg font-medium"
+            >
+              <a
+                href={`https://github.com/ngostream/${repo}`}
+                class="text-accent decoration-dashed underline-offset-4 hover:underline"
+              >
+                {name}
+              </a>
+              {hackathon && (
+                <span class="border-border rounded-md border px-2 py-0.5 text-xs font-normal">
+                  Hackathon project
+                </span>
+              )}
+            </h3>
+            <p class="mt-2">{description}</p>
+            <p class="text-muted-foreground mt-2 text-sm">{stack}</p>
+          </article>
+        ))
       }
     </section>
 

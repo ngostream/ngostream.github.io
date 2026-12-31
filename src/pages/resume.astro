@@ -1,0 +1,51 @@
+---
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
+import Main from "@/components/Main.astro";
+import config from "@/config";
+import { useTranslations } from "@/i18n";
+import Layout from "@/layouts/Layout.astro";
+import { getAssetPath } from "@/utils/withBase";
+
+const t = useTranslations(Astro.currentLocale ?? config.site.lang);
+const resume = getAssetPath("nathan-ngo-resume.pdf");
+const title = `${t.nav.resume} | ${config.site.title}`;
+---
+
+<Layout
+  title={title}
+  description="View or download Nathan Ngo's resume as a PDF."
+>
+  <Header />
+  <Breadcrumb />
+  <Main pageTitle={t.nav.resume}>
+    <div class="mb-6 flex flex-wrap items-center gap-4">
+      <a
+        href={resume}
+        download
+        class="bg-accent text-background rounded-md px-4 py-3 font-medium hover:underline"
+      >
+        Download resume
+      </a>
+      <a
+        href={resume}
+        target="_blank"
+        rel="noopener"
+        class="text-accent py-3 underline decoration-dashed underline-offset-4 hover:decoration-solid"
+      >
+        Open PDF <span aria-hidden="true">↗</span>
+        <span class="sr-only">(opens in a new tab)</span>
+      </a>
+    </div>
+    <object
+      data={resume}
+      type="application/pdf"
+      aria-label={title}
+      class="border-border mb-4 hidden h-[80vh] w-full rounded-md border sm:block"
+    >
+      <p class="p-4">Use the links above to open or download the PDF.</p>
+    </object>
+  </Main>
+  <Footer />
+</Layout>
