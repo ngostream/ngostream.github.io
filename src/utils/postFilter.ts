@@ -1,5 +1,14 @@
 import type { CollectionEntry } from "astro:content";
+import { BLOG_PATH } from "@/content.config";
 import config from "@/config";
+
+export function postFolder(post: CollectionEntry<"posts">) {
+  return post.filePath?.split(`${BLOG_PATH}/`)[1]?.split("/")[0];
+}
+
+export function isDraft(post: CollectionEntry<"posts">) {
+  return postFolder(post) === "_drafts";
+}
 
 /**
  * Determines whether a post is eligible to be listed/rendered.
@@ -8,9 +17,10 @@ import config from "@/config";
  * - In production, excludes scheduled posts until `pubDatetime` minus the configured margin
  * - In dev, always shows non-draft posts to make authoring easier
  */
-export function postFilter({ data }: CollectionEntry<"posts">) {
+export function postFilter(post: CollectionEntry<"posts">) {
+  const { data } = post;
   const isPublishTimePassed =
     Date.now() >
     new Date(data.pubDatetime).getTime() - config.posts.scheduledPostMargin;
-  return !data.draft && (import.meta.env.DEV || isPublishTimePassed);
+  return !isDraft(post) && (import.meta.env.DEV || isPublishTimePassed);
 }

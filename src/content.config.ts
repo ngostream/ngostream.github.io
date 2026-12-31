@@ -6,16 +6,19 @@ import config from "@/config";
 export const BLOG_PATH = "src/content/posts";
 
 const posts = defineCollection({
-  loader: glob({ pattern: "**/[^_]*.{md,mdx}", base: `./${BLOG_PATH}` }),
+  loader: glob({
+    base: `./${BLOG_PATH}`,
+    pattern: import.meta.env.DEV
+      ? "{personal,technical,_drafts}/**/[^_]*.{md,mdx}"
+      : "{personal,technical}/**/[^_]*.{md,mdx}",
+  }),
   schema: ({ image }) =>
     z.object({
       author: z.string().default(config.site.author),
       pubDatetime: z.date(),
       modDatetime: z.date().optional().nullable(),
       title: z.string(),
-      category: z.enum(["personal", "technical"]),
       featured: z.boolean().optional(),
-      draft: z.boolean().optional(),
       tags: z.array(z.string()).default([]),
       ogImage: image().or(z.string()).optional(),
       description: z.string(),
