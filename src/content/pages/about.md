@@ -13,7 +13,7 @@ I recently finished _The Sympathizer_ and I'm reading _It Can't Happen Here_ now
 
 ## Why I write
 
-I wanted a place outside of work and school where I could write creatively and give myself time to figure out what I think. That's why I started [this blog](/posts/).
+I wanted a place outside of work and school where I could write creatively and give myself time to figure out what I think. That's why I started [this blog](../posts/).
 
 The short version of how I ended up at UCSB is that, of the schools I got into, it was the only one I liked when I toured. How I got into CS once I was here is a longer story. I'm writing my first post about what it took to change majors.
 
@@ -43,4 +43,4 @@ _June–September 2025 · Camarillo, CA_
 
 I varied wind gusts in MATLAB and Simulink simulations to find when the 5GAT aircraft landed short of its target. I also built a Java tool to spot unrealistic altitude changes in synthetic mission data.
 
-[View my resume](/resume/)
+[View my resume](../resume/)
