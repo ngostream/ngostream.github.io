@@ -30,8 +30,20 @@
   @apply max-w-app mx-auto w-full px-4;
 }
 
-@utility active-nav {
-  @apply underline decoration-wavy decoration-2 underline-offset-8;
+#nav-menu a[aria-current="page"] {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: calc(50% + 0.875rem);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 2px;
+    pointer-events: none;
+    background: var(--selvedge);
+  }
 }
 
 :target {
