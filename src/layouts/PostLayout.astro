@@ -3,6 +3,7 @@ import Layout from "./Layout.astro";
 import config from "@/config";
 
 type Props = {
+  noIndex?: boolean;
   title?: string;
   description?: string;
   ogImage?: string;
@@ -35,6 +36,7 @@ const structuredData = {
 
 <Layout {title} {description} {ogImage} {canonicalURL}>
   <Fragment slot="head">
+    {Astro.props.noIndex && <meta name="robots" content="noindex" />}
     <!-- Override og:type for article pages -->
     <meta property="og:type" content="article" />
 
