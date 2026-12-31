@@ -28,9 +28,25 @@ const { Content } = await render(about);
 
   <Breadcrumb />
 
-  <Main pageTitle={about.data.title} class="app-prose">
+  <Main pageTitle={about.data.title} class="app-prose about">
     <Content />
   </Main>
 
   <Footer />
 </Layout>
+
+<style is:global>
+  @reference "../styles/global.css";
+
+  .about h3 {
+    @apply mt-6 mb-1 text-lg not-italic;
+  }
+
+  .about h3 + p {
+    @apply text-muted-foreground my-1 text-sm;
+  }
+
+  .about h3 + p + p {
+    @apply mt-2;
+  }
+</style>

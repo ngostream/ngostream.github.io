@@ -29,16 +29,18 @@ As a learning assistant, I've helped more than 250 students learn Python and dat
 
 In 2026, I received UCSB's CS Outstanding Undergraduate Mentor Award.
 
-## Experience
+## Software engineering internships
 
 ### [Solar Turbines](https://www.solarturbines.com/)
 
-_Software Engineer Intern · June–September 2026 · San Diego, CA_
+_June–September 2026 · San Diego, CA_
 
-I built Solar Flare, a C# and React app that runs stress tests on turbine control interfaces. The team used it to test eight configurations for each quarterly release. I also rebuilt the tool that reads test logs so engineers could spot discrepancies in an Excel report, cutting investigation time by up to a week.
+I built Solar Flare, a C# and React app that stress-tested eight turbine control configurations each quarter. I also automated log analysis, cutting investigation time by up to a week.
 
 ### [GBL Systems Corporation](https://www.gblsys.com/)
 
-_Software Engineer Intern · June–September 2025 · Camarillo, CA_
+_June–September 2025 · Camarillo, CA_
 
-I automated landing simulations in MATLAB and Simulink for the 5GAT unmanned aircraft. By varying landing conditions and the timing of wind gusts, I found cases where the aircraft landed short of its target. I also built a Java visualization tool that helped me spot unrealistic altitude changes in syntethic mission data.
+I varied wind gusts in MATLAB and Simulink simulations to find when the 5GAT aircraft landed short of its target. I also built a Java tool to spot unrealistic altitude changes in synthetic mission data.
+
+[View my resume](/resume/)
