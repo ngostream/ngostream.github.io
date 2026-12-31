@@ -136,3 +136,40 @@
     }
   }
 }
+
+.post-body {
+  @apply leading-relaxed text-pretty sm:text-lg sm:leading-8;
+
+  &.personal-essay :where(p, li, blockquote) {
+    font-family: Georgia, "Times New Roman", serif;
+    @apply text-lg leading-8 sm:text-xl sm:leading-9;
+  }
+
+  :where(figure, audio) {
+    @apply my-8;
+  }
+
+  figure :where(img, audio) {
+    @apply my-0;
+  }
+
+  audio {
+    @apply block w-full;
+  }
+
+  figcaption {
+    @apply mt-3 text-center text-sm leading-6;
+  }
+
+  details:not(.callout) {
+    @apply border-border block cursor-auto border-y py-4 select-text;
+  }
+
+  details:not(.callout) summary {
+    @apply cursor-pointer font-medium;
+  }
+
+  details:not(.callout)[open] p {
+    display: block;
+  }
+}

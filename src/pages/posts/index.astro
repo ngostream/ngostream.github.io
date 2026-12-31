@@ -19,12 +19,14 @@ const sections = [
   {
     id: "personal",
     title: "Personal",
-    description: "Stories from college and life outside of code.",
+    description:
+      "Essays about college, family, and the things I'm still figuring out.",
   },
   {
     id: "technical",
     title: "Technical",
-    description: "Notes on what I'm building and what I learn along the way.",
+    description:
+      "Notes from building software, teaching, and chasing down bugs.",
   },
 ] as const;
 ---
@@ -37,23 +39,11 @@ const sections = [
   <Breadcrumb />
   <Main pageTitle={t.pages.postsTitle}>
     {
-      drafts.length > 0 && (
-        <section aria-labelledby="drafts-heading">
-          <h2 id="drafts-heading" class="text-xl font-semibold">
-            Drafts
-          </h2>
-          <p class="mt-2 text-sm">Only visible in development.</p>
-          <ul>
-            {drafts.map(post => (
-              <Card variant="h3" {...post} />
-            ))}
-          </ul>
-        </section>
-      )
-    }
-    {
-      posts.length === 0 && drafts.length === 0 && (
-        <p class="mb-8">I'm working on my first post. Check back soon!</p>
+      posts.length === 0 && (
+        <p class="mb-8 leading-7 text-pretty">
+          I'm working on my first essay about changing majors into computer
+          science at UCSB.
+        </p>
       )
     }
     {
@@ -63,26 +53,63 @@ const sections = [
           <section
             id={id}
             aria-labelledby={`${id}-heading`}
-            class="border-border border-t py-6"
+            class="border-border grid gap-3 border-t py-8 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-6"
           >
-            <h2 id={`${id}-heading`} class="text-xl font-semibold">
+            <h2
+              id={`${id}-heading`}
+              class="flex items-center gap-2 self-start text-xl font-semibold"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                class="text-accent size-5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                {id === "personal" ? (
+                  <path d="m15 5 4 4M4 16 17 3a2.83 2.83 0 0 1 4 4L8 20l-5 1 1-5Zm9 5h8" />
+                ) : (
+                  <path d="m6 7-5 5 5 5m12-10 5 5-5 5M14 4l-4 16" />
+                )}
+              </svg>
               {title}
             </h2>
-            <p class="mt-2">{description}</p>
-            {entries.length > 0 ? (
-              <ul>
-                {entries.map(post => (
-                  <Card variant="h3" {...post} />
-                ))}
-              </ul>
-            ) : (
-              posts.length > 0 && (
-                <p class="mt-4 text-sm italic">No posts yet.</p>
-              )
-            )}
+            <div>
+              <p class="leading-7 text-pretty">{description}</p>
+              {entries.length > 0 && (
+                <ul class="[&>li:last-child]:mb-0">
+                  {entries.map(post => (
+                    <Card variant="h3" {...post} />
+                  ))}
+                </ul>
+              )}
+            </div>
           </section>
         );
       })
+    }
+    {
+      drafts.length > 0 && (
+        <section
+          aria-labelledby="drafts-heading"
+          class="border-border border-t border-dashed py-6"
+        >
+          <h2 id="drafts-heading" class="text-xl font-semibold">
+            Drafts
+          </h2>
+          <p class="text-muted-foreground mt-1 text-sm">
+            Only visible in development.
+          </p>
+          <ul>
+            {drafts.map(post => (
+              <Card variant="h3" {...post} />
+            ))}
+          </ul>
+        </section>
+      )
     }
   </Main>
   <Footer />
