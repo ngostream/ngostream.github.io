@@ -41,4 +41,4 @@ I built Solar Flare, a C# and React app that runs stress tests on turbine contro
 
 _Software Engineer Intern · June–September 2025 · Camarillo, CA_
 
-I automated landing simulations in MATLAB and Simulink for the 5GAT unmanned aircraft. By varying landing conditions and the timing of wind gusts, I found cases where the aircraft landed short of its target. I also built a Java visualization tool that helped me spot unrealistic altitude changes in simulated flight data.
+I automated landing simulations in MATLAB and Simulink for the 5GAT unmanned aircraft. By varying landing conditions and the timing of wind gusts, I found cases where the aircraft landed short of its target. I also built a Java visualization tool that helped me spot unrealistic altitude changes in syntethic mission data.

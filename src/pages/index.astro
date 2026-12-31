@@ -27,7 +27,7 @@ const projects = [
     name: "GauchoGrub",
     repo: "gauchogrub",
     description:
-      "Alvin Lee and I built GauchoGrub so UCSB students can compare menus across all four dining halls and review individual dishes. I built React components and Flask APIs, designed the PostgreSQL database, and automated daily menu updates with GitHub Actions.",
+      "Alvin Lee and I built GauchoGrub to compare menus and review dishes across UCSB’s four dining halls. I designed the database and automated daily menu updates.",
     stack: "React · Flask · PostgreSQL · Azure · GitHub Actions",
   },
   {
@@ -35,7 +35,7 @@ const projects = [
     repo: "peer",
     hackathon: true,
     description:
-      "Peer uses a webcam to flag potential distractions during a study session, like picking up your phone. You can set a baseline for your posture, watch your focus score change, and review flagged moments afterward.",
+      "Peer uses your webcam to flag distractions like picking up your phone. After a study session, you can review those moments and see how your focus changed.",
     stack: "Python · FastAPI · OpenCV · MediaPipe",
   },
   {
@@ -43,7 +43,7 @@ const projects = [
     repo: "scrapagent",
     hackathon: true,
     description:
-      "Give ScrapAgent a research question and it searches the web, groups related articles by topic, and summarizes each group. You can explore the clusters visually and follow links back to the original sources.",
+      "Ask a research question and ScrapAgent groups web results by topic. Each summary links back to the original articles.",
     stack: "Python · Streamlit · HDBSCAN · Plotly",
   },
 ];
@@ -60,7 +60,9 @@ const homePath = getRelativeLocaleUrl(locale, "");
     class="app-layout my-1"
   >
     <section id="hero" class="border-border border-b pt-8 pb-6">
-      <h1 class="my-4 inline-block text-4xl font-bold sm:my-8 sm:text-5xl">
+      <h1
+        class="my-4 inline-block text-4xl font-bold sm:mt-6 sm:mb-5 sm:text-5xl"
+      >
         Hi, I'm Nathan.
       </h1>
       {
@@ -82,32 +84,35 @@ const homePath = getRelativeLocaleUrl(locale, "");
         )
       }
 
-      <p>
-        I'm a computer science student at UC Santa Barbara, graduating in spring
-        2027. I've interned as a software engineer at Solar Turbines and GBL
-        Systems.
-      </p>
-      <p class="mt-2">
-        At UCSB, I lead the team building Caliber's practice platform. I also
-        help students learn Python and data structures as a learning assistant.
-      </p>
-      <p class="mt-2">
-        This is where I share what I'm building and write about life along the
-        way. You can read my{" "}
-        <LinkButton
-          class="hover:text-accent underline decoration-dashed underline-offset-4"
-          href={getRelativeLocaleUrl(locale, "posts")}
-        >
-          blog
-        </LinkButton>{" "}
-        or find me below.
-      </p>
+      <div class="space-y-3 leading-7 text-pretty">
+        <p>
+          I'm a computer science student at UC Santa Barbara, graduating in
+          spring 2027. I lead the team building Caliber's practice platform and
+          help students learn Python and data structures.
+        </p>
+        <p>
+          I got into coding by making games and clothes on Roblox. Since then,
+          I've interned as a software engineer at Solar Turbines and GBL
+          Systems.
+        </p>
+        <p>
+          I still love clothes, especially vintage denim. On my{" "}
+          <LinkButton
+            class="hover:text-accent underline decoration-dashed underline-offset-4"
+            href={getRelativeLocaleUrl(locale, "posts")}
+          >
+            blog
+          </LinkButton>, I write about what I'm building and life outside of
+          school.
+        </p>
+      </div>
       {
         socials.length > 0 && (
-          <div class="mt-4 flex max-sm:flex-col sm:items-center">
-            <div class="me-2 mb-1 whitespace-nowrap sm:mb-0">
-              {t.home.socialLinks}:
-            </div>
+          <div
+            class="-ms-2 mt-4 sm:-ms-1"
+            role="group"
+            aria-label={t.home.socialLinks}
+          >
             <Socials />
           </div>
         )
@@ -127,16 +132,18 @@ const homePath = getRelativeLocaleUrl(locale, "");
       </h2>
       {
         projects.map(({ repo, name, description, stack, hackathon }) => (
-          <article class="my-6" aria-labelledby={`${repo}-heading`}>
+          <article class="mt-7 last:mb-3" aria-labelledby={`${repo}-heading`}>
             <h3
               id={`${repo}-heading`}
               class="flex flex-wrap items-center gap-2 text-lg font-medium"
             >
               <a
                 href={`https://github.com/ngostream/${repo}`}
-                class="text-accent decoration-dashed underline-offset-4 hover:underline"
+                class="text-accent inline-flex items-center gap-1 decoration-dashed underline-offset-4 hover:underline"
               >
                 {name}
+                <IconArrowRight aria-hidden="true" class="size-4 -rotate-45" />
+                <span class="sr-only"> on GitHub</span>
               </a>
               {hackathon && (
                 <span class="border-border rounded-md border px-2 py-0.5 text-xs font-normal">
@@ -144,7 +151,7 @@ const homePath = getRelativeLocaleUrl(locale, "");
                 </span>
               )}
             </h3>
-            <p class="mt-2">{description}</p>
+            <p class="mt-2 leading-7 text-pretty">{description}</p>
             <p class="text-muted-foreground mt-2 text-sm">{stack}</p>
           </article>
         ))
